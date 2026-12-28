@@ -10,7 +10,7 @@
 </picture>
 
 <p align="center">
-  I build and evaluate LLM agents, recommender systems and ML pipelines with Python and SQL.
+  I build and evaluate LLM agents, RAG pipelines, recommender systems and forecasting models in Python and SQL.
 </p>
 
 <p align="center">
