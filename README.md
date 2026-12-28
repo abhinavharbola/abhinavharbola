@@ -6,7 +6,7 @@
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/identity-mobile.png">
   <source media="(max-width: 600px)" srcset="assets/terminal/identity-mobile.gif">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/identity.png">
-  <img src="assets/terminal/identity.gif" width="100%" alt="Abhinav Harbola, AI/ML Engineer and Data Scientist">
+  <img src="assets/terminal/identity.gif" width="100%" alt="AI/ML Engineer &amp; Data Scientist">
 </picture>
 
 <p align="center">
