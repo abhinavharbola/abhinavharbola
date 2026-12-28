@@ -1,42 +1,140 @@
 <div align="center">
-  <a href="https://github.com/abhinavharbola">
-    <img src="assets/banner.gif" width="100%" alt="Banner"/>
-  </a>
+
+<a id="terminal"></a>
+
+<a href="https://www.abhinavharbola.me">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/identity-mobile.png">
+    <source media="(max-width: 600px)" srcset="assets/terminal/identity-mobile.gif">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/identity.png">
+    <img src="assets/terminal/identity.gif" width="100%" alt="Abhinav Harbola, AI/ML Engineer and Data Scientist based in Varanasi, India. Open my portfolio.">
+  </picture>
+</a>
+
+**Open to AI/ML engineering and data science roles** · Remote or relocation
+
+[FEATURED](#featured) &nbsp; / &nbsp; [ABOUT](#about) &nbsp; / &nbsp; [TOOLKIT](#toolkit) &nbsp; / &nbsp; [EVALUATION](#evaluation) &nbsp; / &nbsp; [CONNECT](#connect)
+
 </div>
 
-<br>
+---
 
-<table>
-  <tr>
-    <td colspan="2" align="center" valign="middle">
-      <a href="https://www.abhinavharbola.me"><img src="https://img.shields.io/badge/Portfolio-C9D1D9?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iYmxhY2siPjxwYXRoIGQ9Ik0xMS45OSAyQzYuNDcgMiAyIDYuNDggMiAxMnM0LjQ3IDEwIDkuOTkgMTBDMTcuNTIgMjIgMjIgMTcuNTIgMjIgMTJTMTcuNTIgMiAxMS45OSAyem02LjkzIDZoLTIuOTVjLS4zMi0xLjI1LS43OC0yLjQ1LTEuMzgtMy41NiAxLjg0LjYzIDMuMzcgMS45MSA0LjMzIDMuNTZ6TTEyIDQuMDRjLjgzIDEuMiAxLjQ4IDIuNTMgMS45MSAzLjk2aC0zLjgyYy40My0xLjQzIDEuMDgtMi43NiAxLjkxLTMuOTZ6TTQuMjYgMTRDNC4xIDEzLjM2IDQgMTIuNjkgNCAxMnMuMS0xLjM2LjI2LTJoMy4zOGMtLjA4LjY2LS4xNCAxLjMyLS4xNCAyIDAgLjY4LjA2IDEuMzQuMTQgMkg0LjI2em0uODIgMmgyLjk1Yy4zMiAxLjI1Ljc4IDIuNDUgMS4zOCAzLjU2LTEuODQtLjYzLTMuMzctMS45LTQuMzMtMy41NnptMi45NS04SDUuMDhjLjk2LTEuNjYgMi40OS0yLjkzIDQuMzMtMy41NkM4LjgxIDUuNTUgOC4zNSA2Ljc1IDguMDMgOHpNMTIgMTkuOTZjLS44My0xLjItMS40OC0yLjUzLTEuOTEtMy45NmgzLjgyYy0uNDMgMS40My0xLjA4IDIuNzYtMS45MSAzLjk2ek0xNC4zNCAxNEg5LjY2Yy0uMDktLjY2LS4xNi0xLjMyLS4xNi0yIDAtLjY4LjA3LTEuMzUuMTYtMmg0LjY4Yy4wOS42NS4xNiAxLjMyLjE2IDIgMCAuNjgtLjA3IDEuMzQtLjE2IDJ6bS4yNSA1LjU2Yy42LTEuMTEgMS4wNi0yLjMxIDEuMzgtMy41NmgyLjk1Yy0uOTYgMS42NS0yLjQ5IDIuOTMtNC4zMyAzLjU2ek0xNi4zNiAxNGMuMDgtLjY2LjE0LTEuMzIuMTQtMiAwLS42OC0uMDYtMS4zNC0uMTQtMmgzLjM4Yy4xNi42NC4yNiAxLjMxLjI2IDJzLS4xIDEuMzYtLjI2IDJoLTMuMzh6Ii8+PC9zdmc+&logoColor=black"></a>
-      &nbsp;
-      <a href="https://www.linkedin.com/in/abhinavharbola"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJ3aGl0ZSI+PHRpdGxlPkxpbmtlZEluPC90aXRsZT48cGF0aCBkPSJNMjAuNDQ3IDIwLjQ1MmgtMy41NTR2LTUuNTY5YzAtMS4zMjgtLjAyNy0zLjAzNy0xLjg1Mi0zLjAzNy0xLjg1MyAwLTIuMTM2IDEuNDQ1LTIuMTM2IDIuOTM5djUuNjY3SDkuMzUxVjloMy40MTR2MS41NjFoLjA0NmMuNDc3LS45IDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNjLTEuMTQ0IDAtMi4wNjMtLjkyNi0yLjA2My0yLjA2NSAwLTEuMTM4LjkyLTIuMDYzIDIuMDYzLTIuMDYzIDEuMTQgMCAyLjA2NC45MjUgMi4wNjQgMi4wNjMgMCAxLjEzOS0uOTI1IDIuMDY1LTIuMDY0IDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4=&logoColor=white"></a>
-      &nbsp;
-      <a href="mailto:abhinavdaharbola@gmail.com"><img src="https://img.shields.io/badge/Gmail-000000?style=for-the-badge&logo=gmail&logoColor=white"></a>
-      &nbsp;
-      <a href="https://github.com/abhinavharbola/abhinavharbola/releases/latest/download/abhinav_harbola_ai_ml.pdf"><img src="https://img.shields.io/badge/Resume-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSA5aC00VjNIOXY2SDVsNyA3IDctN3pNNSAxOHYyaDE0di0ySDV6Ii8+PC9zdmc+&logoColor=white"></a>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="middle">
-      <h3>Hey there, I'm Abhinav</h3>
-    </td>
-  </tr>
-  <tr>
-    <td valign="middle" width="70%">
-      <br>
-      <b>AI/ML Engineer &amp; Data Scientist</b> (B.Tech CSE, 2026)<br><br>
-      I am based in Varanasi, India, and I build LLM agents, guardrailed RAG systems, recommenders and automated ML pipelines. I care about evaluating them properly: ablations, leakage-free splits and significance tests over demos.<br><br>
-      Recent work includes <b>IssueOps MCP</b> (human-in-the-loop agent triage), <b>Competitive Intelligence Agent</b> (LangGraph), <b>Kubernetes Gated RAG</b> (fail-closed guardrails), <b>ReelBench</b> (multi-stage recommender) and <b>Credit Risk Autopilot</b> (automated MLOps). My toolkit is Python, PyTorch, LangGraph, Qdrant and MLflow.<br><br>
-      Currently open to AI/ML Engineering and Data Science roles.<br><br>
-    </td>
-    <td align="center" valign="middle" width="30%">
-      <img src="assets/portrait.gif" width="220" alt="Portrait"/>
-    </td>
-  </tr>
-</table>
+<a id="featured"></a>
 
 <div align="center">
-  <img src="assets/footer.png" width="100%" alt="Footer"/>
+
+<a href="https://github.com/abhinavharbola/reelbench">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/reelbench-mobile.png">
+    <source media="(max-width: 600px)" srcset="assets/terminal/reelbench-mobile.gif">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/reelbench.png">
+    <img src="assets/terminal/reelbench.gif" width="100%" alt="ReelBench on MovieLens 25M. Recall@10 was 0.0243 for popularity, 0.0336 for item-item CF, 0.0376 for ALS, 0.0329 for Two-Tower with a ranker, and 0.0485 for SASRec with a ranker.">
+  </picture>
+</a>
+
+**[ReelBench](https://github.com/abhinavharbola/reelbench) · Can a recommender beat a list of popular movies?**
+
+On MovieLens 25M, SASRec with a LightGBM ranker **doubled Recall@10** over the popularity baseline. All five approaches still covered less than 6% of the catalog.
+
+</div>
+
+<details>
+<summary><strong>OPEN / How I kept future ratings out of training</strong></summary>
+
+I built the evaluation harness before training any models. A separate cutoff for each user can let one person's future ratings influence another person's recommendations. I used one global cutoff and wrote a test that catches a leak a per-user check misses.
+
+The ranker learns from a second time split inside the training data. I only use the final test set to compare the five approaches.
+
+</details>
+
+<a id="about"></a>
+
+### 01 / About me
+
+I'm **Abhinav Harbola**. I build LLM agents, retrieval systems and machine learning pipelines in Python. I'm especially interested in deciding **when a system can act on its own**.
+
+In [IssueOps MCP](https://github.com/abhinavharbola/issueops-mcp), an agent can suggest closing a GitHub issue, but a person has to approve the change. Only the review dashboard holds the write token.
+
+In [Credit Risk Autopilot](https://github.com/abhinavharbola/credit-risk-autopilot), I let the simulated pipeline replace a model automatically. A challenger has to beat the current model on held-out data and pass a bootstrap significance test.
+
+I studied Computer Science and Engineering at **Lovely Professional University** (B.Tech, 2026) and interned in data science at **Coding Blocks**.
+
+<a id="toolkit"></a>
+
+### 02 / My toolkit
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/toolkit-mobile.png">
+  <source media="(max-width: 600px)" srcset="assets/terminal/toolkit-mobile.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/toolkit.png">
+  <img src="assets/terminal/toolkit.gif" width="100%" alt="My toolkit spans LLM agents, machine learning, statistical inference and MLOps.">
+</picture>
+
+| Project | Tools I used |
+| :--- | :--- |
+| [Kubernetes Gated RAG](https://github.com/abhinavharbola/kubernetes-gated-rag) | LangGraph, Qdrant, FlashRank, Ragas |
+| [ReelBench](https://github.com/abhinavharbola/reelbench) | PyTorch, FAISS, LightGBM, FastAPI |
+| [DemandLens](https://github.com/abhinavharbola/demand-lens) | XGBoost, Prophet, statsmodels, Streamlit |
+| [Causal Inference Lab](https://github.com/abhinavharbola/causal-inference-lab) | Python, SQL, scikit-learn, SQLite |
+| [Credit Risk Autopilot](https://github.com/abhinavharbola/credit-risk-autopilot) | MLflow, DVC, PostgreSQL, GitHub Actions |
+
+<details>
+<summary><strong>OPEN / Checks I built into these projects</strong></summary>
+
+- **Retrieval.** [Kubernetes Gated RAG](https://github.com/abhinavharbola/kubernetes-gated-rag) checks the relevance of retrieved documentation before generating an answer. If the evidence falls below the threshold, it stops.
+- **Forecasting.** [DemandLens](https://github.com/abhinavharbola/demand-lens) checks every number in the LLM's report against the underlying forecast data.
+- **Causal inference.** In [Causal Inference Lab](https://github.com/abhinavharbola/causal-inference-lab), one audience segment looked promising, but its confidence interval included zero. I left the result inconclusive.
+
+</details>
+
+<a id="evaluation"></a>
+
+### 03 / How I evaluate my work
+
+<a href="https://github.com/abhinavharbola/shipping-policy-ab-testing">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/evaluation-mobile.png">
+    <source media="(max-width: 600px)" srcset="assets/terminal/evaluation-mobile.gif">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/evaluation.png">
+    <img src="assets/terminal/evaluation.gif" width="100%" alt="Simulated free-shipping A/B test. The estimated increase in complaints was 1.73 percentage points. Its 95% confidence interval, 1.18 to 2.27 points, crossed the 2.0-point limit.">
+  </picture>
+</a>
+
+**Would I roll out free shipping?** My answer was **no**. In my [preregistered, simulated A/B test](https://github.com/abhinavharbola/shipping-policy-ab-testing), average order value rose by BRL 38.07. The estimated increase in complaints was 1.73 percentage points, but the confidence interval crossed my preset limit of 2.0 points.
+
+<details>
+<summary><strong>OPEN / Did adding a critic improve the research agent?</strong></summary>
+
+In a paired ablation on five hand-picked companies, I ran my [Competitive Intelligence Agent](https://github.com/abhinavharbola/competitive-intelligence-agent) with and without a critic that sends the agent back to fill gaps in its research.
+
+| Average per brief | Without critic | With critic |
+| :--- | ---: | ---: |
+| Completeness, scored by one LLM judge | 3.8 / 5 | 4.8 / 5 |
+| Tool calls | 6.2 | 10.8 |
+| Elapsed time | About 40 s | About 96 s |
+
+The critic improved completeness on this small sample. It also more than doubled the wait.
+
+</details>
+
+<details>
+<summary><strong>OPEN / Which customers should get a retention offer?</strong></summary>
+
+In [Profit-Aware Churn Prediction](https://github.com/abhinavharbola/profit-aware-churn-prediction), I compared a fixed 0.5 churn threshold with a policy that weighs each customer's expected return against the offer cost. The second policy produced **2.4x the simulated profit** in one test window. That estimate assumes a fixed offer success rate.
+
+</details>
+
+<a id="connect"></a>
+
+### 04 / Connect
+
+<div align="center">
+
+<a href="https://www.abhinavharbola.me"><img src="assets/terminal/portfolio.png" height="34" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/abhinavharbola"><img src="assets/terminal/linkedin.png" height="34" alt="LinkedIn"></a>
+<a href="mailto:abhinavdaharbola@gmail.com"><img src="assets/terminal/email.png" height="34" alt="Email"></a>
+<a href="https://github.com/abhinavharbola/abhinavharbola/releases/latest/download/abhinav_harbola_ai_ml.pdf"><img src="assets/terminal/resume.png" height="34" alt="Resume"></a>
+
+[All repositories](https://github.com/abhinavharbola?tab=repositories) &nbsp; / &nbsp; [Animation source](scripts/render_terminal.py) &nbsp; / &nbsp; [Back to top](#terminal)
+
 </div>
