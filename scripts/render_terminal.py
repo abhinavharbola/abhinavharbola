@@ -2,18 +2,42 @@
 
 import math
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[1] / "assets" / "terminal"
 FONTS = Path(os.environ.get("DEJAVU_DIR", "/usr/share/fonts/truetype/dejavu"))
-PAPER = "#F5F1E8"
-INK = "#212522"
-MUTED = "#545852"
-ACCENT = "#C84628"
 SCALE = 3
 FRAMES = 48
+
+
+@dataclass(frozen=True)
+class Theme:
+    suffix: str
+    canvas: str
+    text: str
+    secondary: str
+    accent: str
+    curves: str
+    bar: str
+    rule: str
+    dot: str
+    button: str
+    primary_text: str
+
+
+LIGHT = Theme(
+    suffix="", canvas="#FFFFFF", text="#1F2328", secondary="#57606A",
+    accent="#0969DA", curves="#424A53", bar="#F6F8FA", rule="#D1D9E0",
+    dot="#8C959F", button="#EAEFF4", primary_text="#FFFFFF",
+)
+DARK = Theme(
+    suffix="-dark", canvas="#0D1117", text="#F0F6FC", secondary="#AAB7C6",
+    accent="#58A6FF", curves="#AAB7C6", bar="#161B22", rule="#30363D",
+    dot="#6E7681", button="#212830", primary_text="#0D1117",
+)
 
 
 def title(draw, x, y, value, size, face, color, tracking=0):
@@ -24,18 +48,18 @@ def title(draw, x, y, value, size, face, color, tracking=0):
         left += font.getlength(letter) + tracking * SCALE
 
 
-def heading(mobile):
+def heading(theme, mobile):
     w, h = (760, 288) if mobile else (1440, 336)
-    page = Image.new("RGB", (w * SCALE, h * SCALE), PAPER)
+    page = Image.new("RGB", (w * SCALE, h * SCALE), theme.canvas)
     d = ImageDraw.Draw(page)
     x = 37 if mobile else 62
     y = 66 if mobile else 85
-    title(d, x, y, ">_", 25, "DejaVuSansMono-Bold", ACCENT, -1)
-    title(d, x+46, y, "abhinavharbola", 23, "DejaVuSansMono", MUTED)
+    title(d, x, y, ">_", 25, "DejaVuSansMono-Bold", theme.accent, -1)
+    title(d, x+46, y, "abhinavharbola", 23, "DejaVuSansMono", theme.secondary)
     title(d, x-4, y+88 if mobile else y+102, "Abhinav Harbola",
-          54 if mobile else 76, "DejaVuSans-Bold", INK, -2.4 if mobile else -3.6)
+          54 if mobile else 76, "DejaVuSans-Bold", theme.text, -2.4 if mobile else -3.6)
     title(d, x, y+148 if mobile else y+170, "AI/ML Engineer & Data Scientist",
-          28 if mobile else 37, "DejaVuSans", INK, -0.65)
+          28 if mobile else 37, "DejaVuSans", theme.text, -0.65)
     return page.resize((w, h), Image.Resampling.LANCZOS)
 
 
@@ -48,9 +72,9 @@ def density(x, row, phase):
     return (.75 * first + .49 * second) * math.sin(math.pi * x)**.65
 
 
-def ridges(width, height, rows, t):
+def ridges(theme, width, height, rows, t):
     w, h = width*SCALE, height*SCALE
-    chart = Image.new("RGB", (w, h), PAPER)
+    chart = Image.new("RGB", (w, h), theme.canvas)
     d = ImageDraw.Draw(chart)
     phase = math.tau * t
     for i in range(rows):
@@ -59,26 +83,35 @@ def ridges(width, height, rows, t):
         curve = [(x, base-round(h * .30 * density(x/w, r, phase)))
                  for x in range(0, w+1, SCALE)]
         active = i == rows - 4
-        d.polygon(curve, fill=ACCENT if active else PAPER)
-        d.line(curve, fill=ACCENT if active else INK, width=5, joint="curve")
+        d.polygon(curve, fill=theme.accent if active else theme.canvas)
+        d.line(curve, fill=theme.accent if active else theme.curves, width=5, joint="curve")
     return chart.resize((width, height), Image.Resampling.LANCZOS)
 
 
-def render(mobile):
-    page = heading(mobile)
+def save_animation(frames, name, theme):
+    palette = frames[0].getpalette()
+    start = frames[0].getpixel((3, 100)) * 3
+    palette[start:start+3] = ImageColor.getrgb(theme.canvas)
+    for frame in frames:
+        frame.putpalette(palette)
+    frames[0].save(OUT / f"{name}.gif", save_all=True, append_images=frames[1:],
+                   loop=0, duration=130, optimize=True)
+
+
+def render(theme, mobile):
+    page = heading(theme, mobile)
     chart = (184, 226, 10) if mobile else (590, 300, 16)
     pos = (551, 20) if mobile else (804, 7)
-    name = "identity-mobile" if mobile else "identity"
+    name = ("identity-mobile" if mobile else "identity") + theme.suffix
     frames = []
     for i in range(FRAMES):
         frame = page.copy()
-        frame.paste(ridges(*chart, i/FRAMES), pos)
+        frame.paste(ridges(theme, *chart, i/FRAMES), pos)
         if i == 0:
             frame.save(OUT / f"{name}.png", optimize=True)
             palette = frame.quantize(colors=32, method=Image.Quantize.MEDIANCUT)
         frames.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
-    frames[0].save(OUT / f"{name}.gif", save_all=True, append_images=frames[1:],
-                   loop=0, duration=130, optimize=True)
+    save_animation(frames, name, theme)
 
 
 def point(x, y):
@@ -95,13 +128,13 @@ def centered(d, x, y, value, size, color, face="DejaVuSansMono"):
     d.text(point(x, y), value, font=font, anchor="mm", fill=color)
 
 
-def symbol(d, x, y, index, color):
+def symbol(theme, d, x, y, index, color):
     def path(*points):
         line(d, [(x+a, y+b) for a, b in points], color, 3.6)
 
     def node(a, b, radius, solid=False):
         d.ellipse([point(x+a-radius, y+b-radius), point(x+a+radius, y+b+radius)],
-                  fill=color if solid else PAPER, outline=color, width=3*SCALE)
+                  fill=color if solid else theme.canvas, outline=color, width=3*SCALE)
 
     if index == 0:
         for a, b in ((0, -26), (-26, 23), (26, 23)):
@@ -122,20 +155,20 @@ def symbol(d, x, y, index, color):
         path(*corners, corners[0])
         for a, b in corners:
             d.rectangle([point(x+a-6, y+b-6), point(x+a+6, y+b+6)],
-                        fill=PAPER, outline=color, width=3*SCALE)
+                        fill=theme.canvas, outline=color, width=3*SCALE)
 
 
-def toolkit(mobile, active=None):
+def toolkit(theme, mobile, active=None):
     w, h = (760, 502) if mobile else (1440, 280)
-    page = Image.new("RGB", point(w, h), PAPER)
+    page = Image.new("RGB", point(w, h), theme.canvas)
     d = ImageDraw.Draw(page)
-    rule = "#CEC8BC"
-    d.rectangle([(0, 0), point(w, 60)], fill="#EAE5DB")
-    for i, color in enumerate((ACCENT, "#908F85", "#BCB8AC")):
+    rule = theme.rule
+    d.rectangle([(0, 0), point(w, 60)], fill=theme.bar)
+    for i, color in enumerate((theme.accent, theme.dot, theme.rule)):
         x = 34 + i*24
         d.ellipse([point(x-6, 24), point(x+6, 36)], fill=color)
-    title(d, 115, 38, "abhinavharbola@github ~/stack", 22, "DejaVuSansMono", MUTED)
-    centered(d, w-86, 30, "TOOLKIT", 23, INK, "DejaVuSansMono-Bold")
+    title(d, 115, 38, "abhinavharbola@github ~/stack", 22, "DejaVuSansMono", theme.secondary)
+    centered(d, w-86, 30, "TOOLKIT", 23, theme.text, "DejaVuSansMono-Bold")
     line(d, [(0, 60), (w, 60)], rule, 1.5)
     if mobile:
         line(d, [(28, 280), (w-28, 280)], rule, 2)
@@ -148,44 +181,46 @@ def toolkit(mobile, active=None):
         if i % cols:
             left = x - w / (2*cols)
             line(d, [(left, y-32), (left, y+118)], rule, 2)
-        color = ACCENT if active is None or active == i else MUTED
-        symbol(d, x, y, i, color)
-        centered(d, x, y+65, label, 31, ACCENT if active == i else INK,
+        color = theme.accent if active is None or active == i else theme.secondary
+        symbol(theme, d, x, y, i, color)
+        centered(d, x, y+65, label, 31, theme.accent if active == i else theme.text,
                  "DejaVuSansMono-Bold")
-        centered(d, x, y+112, detail, 25 if mobile else 24, MUTED)
+        centered(d, x, y+112, detail, 25 if mobile else 24, theme.secondary)
     return page.resize((w, h), Image.Resampling.LANCZOS)
 
 
-def render_toolkit(mobile):
-    name = "toolkit-mobile" if mobile else "toolkit"
-    still = toolkit(mobile)
+def render_toolkit(theme, mobile):
+    name = ("toolkit-mobile" if mobile else "toolkit") + theme.suffix
+    still = toolkit(theme, mobile)
     still.save(OUT / f"{name}.png", optimize=True)
-    panels = [toolkit(mobile, i) for i in range(4)]
+    panels = [toolkit(theme, mobile, i) for i in range(4)]
     palette = still.quantize(colors=64)
     frames = []
     for i in range(FRAMES):
         frame = panels[i*4//FRAMES].copy()
         w, h = frame.size
-        ImageDraw.Draw(frame).rectangle((0, h-5, w*(i+1)//FRAMES, h-1), fill=ACCENT)
+        ImageDraw.Draw(frame).rectangle((0, h-5, w*(i+1)//FRAMES, h-1), fill=theme.accent)
         frames.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
-    frames[0].save(OUT / f"{name}.gif", save_all=True, append_images=frames[1:],
-                   loop=0, duration=130, optimize=True)
+    save_animation(frames, name, theme)
 
 
-def button(label):
+def button(theme, label):
     w, h = 130, 38
-    page = Image.new("RGB", point(w, h), "#B63F24" if label == "Portfolio" else INK)
+    primary = label == "Portfolio"
+    bg = theme.accent if primary else theme.button
+    fg = theme.primary_text if primary else theme.text
+    page = Image.new("RGB", point(w, h), bg)
     d = ImageDraw.Draw(page)
     f = ImageFont.truetype(str(FONTS / "DejaVuSans-Bold.ttf"), 14*SCALE)
     x = (w - f.getlength(label)/SCALE - 10)/2
-    d.text(point(x+19, 19), label, font=f, anchor="lm", fill=PAPER)
+    d.text(point(x+19, 19), label, font=f, anchor="lm", fill=fg)
 
     def path(*points):
-        line(d, [(x+a, 19+b) for a, b in points], PAPER, 1.7)
+        line(d, [(x+a, 19+b) for a, b in points], fg, 1.7)
 
     if label == "Portfolio":
         for r in (8, 3.5):
-            d.ellipse([point(x-r, 11), point(x+r, 27)], outline=PAPER, width=4)
+            d.ellipse([point(x-r, 11), point(x+r, 27)], outline=fg, width=4)
         path((-8, 0), (8, 0))
     elif label == "Resume":
         path((0, -8), (0, 3))
@@ -195,17 +230,18 @@ def button(label):
         path((-9, -6), (9, -6), (9, 6), (-9, 6), (-9, -6))
         path((-9, -6), (0, 1), (9, -6))
     elif label == "LinkedIn":
-        d.rounded_rectangle([point(x-8, 11), point(x+8, 27)], radius=2*SCALE, fill=PAPER)
-        centered(d, x, 19, "in", 13, INK, "DejaVuSans-Bold")
+        d.rounded_rectangle([point(x-8, 11), point(x+8, 27)], radius=2*SCALE, fill=fg)
+        centered(d, x, 19, "in", 13, bg, "DejaVuSans-Bold")
     badge = Image.new("RGBA", (w*2, (h+4)*2))
     badge.paste(page.resize((w*2, h*2), Image.Resampling.LANCZOS), (0, 4))
-    badge.save(OUT / f"{label.lower()}.png")
+    badge.save(OUT / f"{label.lower()}{theme.suffix}.png")
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for mobile in (False, True):
-        render(mobile)
-        render_toolkit(mobile)
-    for label in ("Portfolio", "Resume", "LinkedIn", "Email"):
-        button(label)
+    for theme in (LIGHT, DARK):
+        for mobile in (False, True):
+            render(theme, mobile)
+            render_toolkit(theme, mobile)
+        for label in ("Portfolio", "Resume", "LinkedIn", "Email"):
+            button(theme, label)
