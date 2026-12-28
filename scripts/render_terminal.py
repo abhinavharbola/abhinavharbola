@@ -52,11 +52,11 @@ def heading(theme, mobile):
     w, h = (760, 288) if mobile else (1440, 336)
     page = Image.new("RGB", (w * SCALE, h * SCALE), theme.canvas)
     d = ImageDraw.Draw(page)
-    x, y = (33, 127) if mobile else (58, 146)
-    size, tracking = (54, -2.4) if mobile else (76, -3.6)
-    leading = 69 if mobile else 96
-    for i, text in enumerate(("AI/ML Engineer", "& Data Scientist")):
-        title(d, x, y + i*leading, text, size, "DejaVuSans-Bold", theme.text, tracking)
+    x, y = (33, 132) if mobile else (58, 154)
+    title(d, x, y, "AI/ML Engineer", 54 if mobile else 76,
+          "DejaVuSans-Bold", theme.text, -2.4 if mobile else -3.6)
+    title(d, x, y + (56 if mobile else 79), "& Data Scientist", 40 if mobile else 54,
+          "DejaVuSans-Bold", theme.text, -1.4 if mobile else -2.0)
     return page.resize((w, h), Image.Resampling.LANCZOS)
 
 
