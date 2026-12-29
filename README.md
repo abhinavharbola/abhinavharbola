@@ -30,11 +30,3 @@
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/toolkit.png">
   <img src="assets/terminal/toolkit.gif" width="100%" alt="Toolkit. Agents (LangGraph and MCP), Models (PyTorch and FAISS), Inference (A/B testing), MLOps (MLflow and DVC).">
 </picture>
-
-### Selected work
-
-- **[IssueOps MCP](https://github.com/abhinavharbola/issueops-mcp)** requires human approval before an agent's proposed issue updates reach GitHub.
-- **[ReelBench](https://github.com/abhinavharbola/reelbench)** doubled Recall@10 over the popularity baseline on MovieLens 25M using SASRec and LightGBM.
-- **[Profit-Aware Churn](https://github.com/abhinavharbola/profit-aware-churn-prediction)** yielded 2.4x the simulated profit of a 0.5 churn cutoff in one test window.
-
-Varanasi, India · Open to AI/ML and data science roles, including remote work and relocation.
