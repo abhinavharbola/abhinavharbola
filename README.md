@@ -28,7 +28,7 @@
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/terminal/toolkit-mobile.png">
   <source media="(max-width: 600px)" srcset="assets/terminal/toolkit-mobile.gif">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/terminal/toolkit.png">
-  <img src="assets/terminal/toolkit.gif" width="100%" alt="Toolkit. Agents with LangGraph and MCP, models with PyTorch and FAISS, inference with A/B testing, MLOps with MLflow and DVC.">
+  <img src="assets/terminal/toolkit.gif" width="100%" alt="Toolkit. Agents (LangGraph and MCP), Models (PyTorch and FAISS), Inference (A/B testing), MLOps (MLflow and DVC).">
 </picture>
 
 ### Selected work
