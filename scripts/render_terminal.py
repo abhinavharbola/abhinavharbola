@@ -3,12 +3,14 @@
 import math
 import os
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[1] / "assets" / "terminal"
 FONTS = Path(os.environ.get("DEJAVU_DIR", "/usr/share/fonts/truetype/dejavu"))
+PLEX = OUT.parent / "fonts"
 SCALE = 3
 FRAMES = 48
 
@@ -40,8 +42,14 @@ DARK = Theme(
 )
 
 
+@lru_cache(maxsize=24)
+def load_font(face, size):
+    directory = PLEX if face.startswith("IBMPlex") else FONTS
+    return ImageFont.truetype(str(directory / f"{face}.ttf"), size * SCALE)
+
+
 def title(draw, x, y, value, size, face, color, tracking=0):
-    font = ImageFont.truetype(str(FONTS / (face + ".ttf")), size * SCALE)
+    font = load_font(face, size)
     left = x * SCALE
     for letter in value:
         draw.text((left, y * SCALE), letter, font=font, fill=color, anchor="ls")
@@ -120,8 +128,8 @@ def line(d, points, color, width=3):
            width=round(width*SCALE), joint="curve")
 
 
-def centered(d, x, y, value, size, color, face="DejaVuSansMono"):
-    font = ImageFont.truetype(str(FONTS / (face + ".ttf")), size*SCALE)
+def centered(d, x, y, value, size, color, face="IBMPlexMono-Regular"):
+    font = load_font(face, size)
     d.text(point(x, y), value, font=font, anchor="mm", fill=color)
 
 
@@ -164,13 +172,13 @@ def toolkit(theme, mobile, active=None):
     for i, color in enumerate((theme.accent, theme.dot, theme.rule)):
         x = 34 + i*24
         d.ellipse([point(x-6, 24), point(x+6, 36)], fill=color)
-    title(d, 115, 38, "abhinavharbola@github ~/stack", 22, "DejaVuSansMono", theme.secondary)
-    centered(d, w-86, 30, "TOOLKIT", 23, theme.text, "DejaVuSansMono-Bold")
+    title(d, 115, 38, "abhinavharbola@github ~/stack", 22, "IBMPlexMono-Medium", theme.secondary)
+    centered(d, w-86, 30, "TOOLKIT", 23, theme.text, "IBMPlexMono-Medium")
     line(d, [(0, 60), (w, 60)], rule, 1.5)
     if mobile:
         line(d, [(28, 280), (w-28, 280)], rule, 2)
-    groups = [("AGENTS", "LangGraph / MCP"), ("MODELS", "PyTorch / FAISS"),
-              ("INFERENCE", "A/B testing"), ("MLOPS", "MLflow / DVC")]
+    groups = [("Agents", "LangGraph / MCP"), ("Models", "PyTorch / FAISS"),
+              ("Inference", "A/B testing"), ("MLOps", "MLflow / DVC")]
     cols = 2 if mobile else 4
     for i, (label, detail) in enumerate(groups):
         x = (i % cols + .5) * w / cols
@@ -180,8 +188,8 @@ def toolkit(theme, mobile, active=None):
             line(d, [(left, y-32), (left, y+118)], rule, 2)
         color = theme.accent if active is None or active == i else theme.secondary
         symbol(theme, d, x, y, i, color)
-        centered(d, x, y+65, label, 31, theme.accent if active == i else theme.text,
-                 "DejaVuSansMono-Bold")
+        centered(d, x, y+65, label, 35, theme.accent if active == i else theme.text,
+                 "IBMPlexSans-SemiBold")
         centered(d, x, y+112, detail, 25 if mobile else 24, theme.secondary)
     return page.resize((w, h), Image.Resampling.LANCZOS)
 
